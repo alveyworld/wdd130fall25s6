@@ -1,0 +1,245 @@
+/* Add your CSS here to style your halloween page */
+
+body{
+    background-color: black;
+    color: limegreen;
+}
+@font-face {
+  font-family: 'Creepster';
+  src: url('../images/Creepster-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+/* Basic layout */
+header {
+  background: #000;
+  padding: 20px 0;
+  text-align: center;
+}
+
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: inline-flex;
+  gap: 40px;
+}
+
+nav li {
+  position: relative;
+  font-family: 'Creepster', cursive;
+  font-size: 1.8rem;
+  color: #ff7518;
+  text-shadow: 0 0 10px #ff7518, 0 0 20px #ff0000;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* Silly icons before each menu item */
+nav li:nth-child(1)::before {
+  content: "🎭 ";
+}
+nav li:nth-child(2)::before {
+  content: "🍬 ";
+}
+nav li:nth-child(3)::before {
+  content: "🕸️ ";
+}
+nav li:nth-child(4)::before {
+  content: "👻 ";
+}
+
+/* Glowing hover effects */
+nav li:hover {
+  color: #fff;
+  text-shadow: 0 0 20px #ff7518, 0 0 30px #ff0000, 0 0 40px #fff;
+  transform: scale(1.1) rotate(-3deg);
+}
+
+/* Subtle floaty animation */
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+nav li {
+  animation: floaty 2.5s ease-in-out infinite;
+}
+
+nav li:nth-child(odd) {
+  animation-delay: 0.5s;
+}
+
+
+main {
+  max-width: 700px;
+  margin: 50px auto;
+  font-family: 'Creepster', cursive; /* Use your downloaded font */
+  color: #ff7518;
+  text-shadow: 0 0 8px #ff7518, 0 0 12px #ff0000;
+}
+
+/* Make sections behave like accordion panels */
+main section {
+  background: #111;
+  margin: 20px 0;
+  border: 2px solid #ff7518;
+  border-radius: 10px;
+  box-shadow: 0 0 20px #ff7518;
+  overflow: hidden;
+  transition: all 0.4s ease-in-out;
+  max-height: 3.5em; /* Only show the heading initially */
+  cursor: pointer;
+  position: relative;
+}
+
+/* Expand on hover or focus (keyboard accessible) */
+main section:hover,
+main section:focus-within {
+  max-height: 400px;
+  box-shadow: 0 0 30px #ff0000, 0 0 60px #ff7518;
+}
+
+/* Headings inside sections */
+main section h2 {
+  margin: 0;
+  padding: 15px 20px;
+  font-size: 2rem;
+  background: rgba(0,0,0,0.7);
+  position: relative;
+  z-index: 2;
+}
+
+/* Paragraphs hidden until expanded */
+main section p {
+  margin: 0;
+  padding: 15px 20px;
+  line-height: 1.5em;
+  font-size: 1.1rem;
+  color: #fff;
+  text-shadow: 0 0 5px #000;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+main section:hover p,
+main section:focus-within p {
+  opacity: 1;
+}
+
+/* Add fun spooky backgrounds */
+main section:nth-child(2) {
+  background: repeating-linear-gradient(
+    45deg,
+    #222 0, #222 20px,
+    #ff7518 20px, #ff7518 40px
+  );
+  background-blend-mode: multiply;
+}
+main section:nth-child(3) {
+  background: radial-gradient(circle, #111 40%, #330000 100%), 
+              url('https://i.imgur.com/w1xFsyH.png'); /* bats pattern */
+  background-size: cover;
+}
+main section:nth-child(4) {
+  background: repeating-linear-gradient(
+    135deg,
+    #111 0, #111 30px,
+    #fff 30px, #fff 32px
+  );
+}
+
+/* Make the main title spooky too */
+main h1 {
+  text-align: center;
+  font-size: 4rem;
+  color: #ff7518;
+  text-shadow: 0 0 20px #ff7518, 0 0 40px #ff0000;
+  animation: flicker 2s infinite;
+}
+
+@keyframes flicker {
+  0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+    opacity: 1;
+  }
+  20%, 24%, 55% {
+    opacity: 0.6;
+  }
+}
+
+/* Base image styles */
+main img {
+  display: block;
+  margin: 30px auto;
+  width: clamp(220px, 40vw, 420px);
+  height: auto;
+  border-radius: 8px;
+  transition: transform 0.15s ease, filter 0.2s ease, box-shadow 0.2s ease;
+  will-change: transform, filter, box-shadow;
+  /* subtle idle glow */
+  box-shadow: 0 0 0 rgba(255, 117, 24, 0);
+  filter: drop-shadow(0 0 0 rgba(255, 117, 24, 0));
+}
+
+/* Hover/active/focus: shake + pulsing glow */
+@media (hover: hover) {
+  main img:hover {
+    animation: shake 0.6s cubic-bezier(.36,.07,.19,.97) infinite,
+               ghostglow 1.4s ease-in-out infinite alternate;
+  }
+}
+main img:active,
+main img:focus-visible {
+  animation: shake 0.6s cubic-bezier(.36,.07,.19,.97) infinite,
+             ghostglow 1.4s ease-in-out infinite alternate;
+  outline: none;
+}
+
+/* Keyframes: quick jittery shake */
+@keyframes shake {
+  10% { transform: translate(-1px, -1px) rotate(-1deg); }
+  20% { transform: translate( 2px,  0px) rotate( 1deg); }
+  30% { transform: translate(-2px,  1px) rotate( 0deg); }
+  40% { transform: translate( 2px, -1px) rotate( 1deg); }
+  50% { transform: translate(-1px,  2px) rotate(-1deg); }
+  60% { transform: translate( 1px,  1px) rotate( 0deg); }
+  70% { transform: translate(-1px, -2px) rotate( 1deg); }
+  80% { transform: translate( 2px,  1px) rotate(-1deg); }
+  90% { transform: translate(-2px,  0px) rotate( 0deg); }
+  100%{ transform: translate( 0px,  0px) rotate( 0deg); }
+}
+
+/* Keyframes: neon-y pumpkin glow */
+@keyframes ghostglow {
+  0% {
+    box-shadow:
+      0 0 12px rgba(255,117,24,0.6),
+      0 0 24px rgba(255,117,24,0.4),
+      0 0 38px rgba(255,0,0,0.25);
+    filter:
+      drop-shadow(0 0 10px rgba(255,117,24,0.7))
+      drop-shadow(0 0 20px rgba(255,0,0,0.35));
+  }
+  100% {
+    box-shadow:
+      0 0 18px rgba(255,117,24,0.9),
+      0 0 36px rgba(255,117,24,0.6),
+      0 0 64px rgba(255,0,0,0.35);
+    filter:
+      drop-shadow(0 0 16px rgba(255,117,24,1))
+      drop-shadow(0 0 28px rgba(255,0,0,0.5));
+  }
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  main img,
+  main img:hover,
+  main img:active,
+  main img:focus-visible {
+    animation: none !important;
+    box-shadow: 0 0 18px rgba(255,117,24,0.6);
+    filter: drop-shadow(0 0 12px rgba(255,117,24,0.6));
+  }
+}

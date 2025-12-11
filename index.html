@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brother Alvey Portal Page</title>
+    <link rel="stylesheet" href="styles/styles.css">
+
+</head>
+
+<body>
+    <div id="wrapper">
+        <header>
+            <img src="images/logo.png" alt="logo">
+            <h1>Alvey Portal Page</h1>
+        </header>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="wwr/index.html">WWR</a>
+            <a href="#">ICE</a>
+            <a href="#">Project</a>
+        </nav>
+        <main>
+            <section class="col_left">
+                <img src="images/wwr_pandas.png" alt="Rafting pandas">
+                <p>Panda Ipsum the ipsum all about pandas. </p>
+            </section>
+            <section class="col_right">
+                <img src="images/ice.png" alt="ice panda">
+                <p>The red panda and eat bamboo in the forest. </p>
+            </section>
+            <section class="col_left">
+                <img src="images/product.png" alt="Production Panda">
+                <p>Cute panda is the earth as three million years ago. </p>
+            </section>
+            <section  class="col_right">
+                <a href="aboutme.html"><img src="images/pandalvey.png" alt="Panda Me"></a>
+                <p>Panda Ipsum the forest as early as the ipsum with giant black-and-white panda bear. </p>
+            </section>
+            <section id="ads">
+                <form>
+                   
+                        <label for="first-name">First Name</label>
+                        <input type="text" id="first-name" name="first_name" required>
+               
+                        <label for="last-name">Last Name</label>
+                        <input type="text" id="last-name" name="last_name" required>
+                 
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                  
+
+                    
+                        <legend>Gender</legend>
+                        <div>
+                        <label>
+                            <input type="radio" name="gender" value="male" required> Male
+                        </label>
+                        <label>
+                            <input type="radio" name="gender" value="female"> Female
+                        </label>
+                        </div>
+                   
+
+                   
+                        <label for="country">Country</label>
+                        <select id="country" name="country" required>
+                            <option value="" selected disabled>Select your country</option>
+                            <option value="us">United States</option>
+                            <option value="ca">Canada</option>
+                            <option value="uk">United Kingdom</option>
+                            <option value="au">Australia</option>
+                            <option value="de">Germany</option>
+                            <option value="in">India</option>
+                            <option value="jp">Japan</option>
+                        </select>
+                    
+
+                    
+                        <legend>Favorite Bears</legend>
+                        <div>
+                        <label>
+                            <input type="checkbox" name="creatures[]" value="Grizzly"> Grizzly
+                        </label>
+                        <label>
+                            <input type="checkbox" name="creatures[]" value="Panda"> Panda
+                        </label>
+                        <label>
+                            <input type="checkbox" name="creatures[]" value="Koala"> Koala
+                        </label>
+                        </div>
+                    
+
+                   
+                        <label for="notes">Notes</label>
+                        <textarea id="notes" name="notes" rows="4" cols="20"
+                            placeholder="Anything else you'd like to add?"></textarea>
+                    
+
+                    <div></div>
+
+                    <div>
+                        <button type="submit">Submit</button>
+                    </div>
+                </form>
+
+            </section>
+        </main>
+        <footer>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">WWR</a></li>
+                <li><a href="#">ICE</a></li>
+                <li><a href="#">Project</a></li>
+            </ul>
+
+            <p>Copyright 2025 &copy;</p>
+        </footer>
+    </div>
+</body>
+
+</html>
