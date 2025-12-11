@@ -15,11 +15,8 @@
             <img src="images/logo.png" alt="logo">
             <h1>Alvey Portal Page</h1>
         </header>
-        <nav>
-            <a href="index.html">Home</a>
-            <a href="wwr/index.html">WWR</a>
-            <a href="#">ICE</a>
-            <a href="#">Project</a>
+        <nav id="nav">
+           
         </nav>
         <main>
             
@@ -95,17 +92,23 @@
 
             </section>
         </main>
-        <footer>
-            <ul>
-                <li><a href="#">Home</a></li>
-                <li><a href="#">WWR</a></li>
-                <li><a href="#">ICE</a></li>
-                <li><a href="#">Project</a></li>
-            </ul>
-
-            <p>Copyright 2025 &copy;</p>
+        <footer id="nav">
+            
         </footer>
     </div>
 </body>
-
+<script>
+    document.addEventListener("DOMContentLoaded", function(){
+        fetch('nav.html')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById("nav").innerHTML = data;
+            });
+        fetch('footer.html')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById("footer").innerHTML = data;
+            });
+    })
+</script>
 </html>
